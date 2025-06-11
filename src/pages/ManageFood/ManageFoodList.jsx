@@ -126,7 +126,7 @@ const ManageFoodList = ({ food, onDelete }) => {
                 <img src={foodImage} alt={foodName} />
             </figure>
             <div className="card-body">
-                <h2 className="card-title">FoodName: {foodName}</h2>
+                <h2 className="card-title">Food Name: {foodName}</h2>
                 <h2 className="card-title">Quantity: {quantity}</h2>
                 <h2 className="card-title">Location: {location}</h2>
                 <h2 className="card-title">Expire Date: {date}</h2>

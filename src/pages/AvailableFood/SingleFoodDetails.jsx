@@ -25,7 +25,7 @@ const SingleFoodDetails = () => {
         if (loading) return <p>Loading...</p>;
         if (!food) return <p>Food not found</p>;
     
-        const { foodName, foodImage, quantity, location, date, notes } = food;
+        const { _id,foodName, foodImage, quantity, location, date, notes } = food;
     
         return (
     
@@ -36,13 +36,16 @@ const SingleFoodDetails = () => {
                         alt="Shoes" />
                 </figure>
                 <div className="card-body">
+                <h2 className="card-title"> Food Id : {_id}</h2>
                     <h2 className="card-title">Food Name :
-                        {foodName}</h2>
+                         {foodName}</h2>
                     <h2 className="card-title">Quantity : {quantity}</h2>
                     <h2 className="card-title">Location : {location}</h2>
                     <h2 className="card-title">Expire Date : {date}</h2>
                     {/* <h2 className="card-title"> Notes : {notes}</h2> */}
                     <h2 className="card-title"> User Email : {user.email}</h2>
+                    <h2 className="card-title"> User Name : {user.displayName}</h2>
+                    
                     <fieldset className="fieldset bg-base-200 border-base-300 rounded-box  border p-4">
     
                         <label className="label">Additional Notes
