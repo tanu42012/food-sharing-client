@@ -1,16 +1,35 @@
 import React from 'react';
 import { useLoaderData } from 'react-router';
+import Swal from 'sweetalert2';
 
 
 const UpdateFood = () => {
-    const {foodImage,foodName,location,date,quantity,notes}=useLoaderData();
-    // console.log(food);
+    const {_id,foodImage,foodName,location,date,quantity,notes}=useLoaderData();
+    const food =useLoaderData();
+    console.log(food);
     const handleUpdateFood=e=>{
         e.preventDefault();
         const form=e.target;
         const formData=new FormData(form);
         const updatedFood=Object.fromEntries(formData.entries());
         console.log(updatedFood);
+
+        fetch(`http://localhost:3000/add-food/${_id}`,{
+            method:'PUT',
+            headers:{
+                'content-type':'application/json'
+
+            },
+            body: JSON.stringify(updatedFood)
+        })
+        .then(res=>res.json())
+        .then(data=>{
+            if(data.modifiedCount){
+                Swal.fire('Food Updated Successfully')
+            }
+            // console.log(data);
+        })
+       
         
         
 
@@ -34,7 +53,7 @@ const UpdateFood = () => {
 
                         </label>
                         <input type="url" name='foodImage'
-                        defaultValue={foodImage}
+                      defaultValue={foodImage}
                          className="input  w-full" placeholder="Food Image
 " />
                     </fieldset>
@@ -89,3 +108,4 @@ const UpdateFood = () => {
 };
 
 export default UpdateFood;
+
