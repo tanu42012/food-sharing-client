@@ -36,12 +36,12 @@ const SingleFoodDetails = () => {
                         alt="Shoes" />
                 </figure>
                 <div className="card-body">
-                    <h2 className="card-title">FoodName :
+                    <h2 className="card-title">Food Name :
                         {foodName}</h2>
                     <h2 className="card-title">Quantity : {quantity}</h2>
                     <h2 className="card-title">Location : {location}</h2>
                     <h2 className="card-title">Expire Date : {date}</h2>
-                    <h2 className="card-title"> Notes : {notes}</h2>
+                    {/* <h2 className="card-title"> Notes : {notes}</h2> */}
                     <h2 className="card-title"> User Email : {user.email}</h2>
                     <fieldset className="fieldset bg-base-200 border-base-300 rounded-box  border p-4">
     

@@ -13,6 +13,7 @@ import MyFood from "../pages/myFood/MyFood";
 import PrivateRoute from "../provider/PrivateRoute";
 import SingleFood from "../pages/AvailableFood/SingleFood";
 import SingleFoodDetails from "../pages/AvailableFood/SingleFoodDetails";
+import UpdateFood from "../pages/AvailableFood/UpdateFood";
 
   const router = createBrowserRouter([
     {
@@ -76,6 +77,15 @@ import SingleFoodDetails from "../pages/AvailableFood/SingleFoodDetails";
         {
             path:'/login',
             Component:Login,
+        },
+        {
+          path:'/update/:id',
+          element: <UpdateFood></UpdateFood>,
+          loader:({params})=>fetch(`http://localhost:3000/add-food/${params.id}`),
+
+
+
+
         }
       ]
 

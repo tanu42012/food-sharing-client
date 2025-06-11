@@ -34,21 +34,10 @@ const SingleFood = () => {
                     alt="Shoes" />
             </figure>
             <div className="card-body">
-                <h2 className="card-title">FoodName :
+                <h2 className="card-title">Food Name :
                     {foodName}</h2>
                 <h2 className="card-title">Quantity : {quantity}</h2>
-                {/* <h2 className="card-title">Location : {location}</h2>
-                <h2 className="card-title">Expire Date : {date}</h2> */}
-                {/* <h2 className="card-title"> Notes : {notes}</h2> */}
-                {/* <fieldset className="fieldset bg-base-200 border-base-300 rounded-box  border p-4">
-
-                    <label className="label">Additional Notes
-
-
-                    </label>
-                    <input type="text" name='notes' className="input  w-full" placeholder="Additional Notes
-" />
-                </fieldset> */}
+              
 
                 <div className="card-actions justify-end">
                     <NavLink to={`/singleFoodDetails/${food._id}`} className="btn btn-primary">Request</NavLink>

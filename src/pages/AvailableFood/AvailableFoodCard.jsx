@@ -13,7 +13,7 @@ const AvailableFoodCard = ({ food }) => {
                     alt="Shoes" />
             </figure>
             <div className="card-body">
-                <h2 className="card-title">FoodName :
+                <h2 className="card-title">Food Name :
                     {foodName}</h2>
                 <h2 className="card-title">Quantity : {quantity}</h2>
                 <div className="card-actions justify-end">
