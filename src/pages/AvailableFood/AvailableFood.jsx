@@ -72,17 +72,7 @@ const AvailableFood = () => {
                
                  />
             </fieldset>
-            {/* <fieldset className="fieldset bg-base-200 border-base-300 rounded-box  border p-4">
-                <input type="text"
-                onChange={(e)=>setDate(e.target.value)}
-                name='date'
-                className="input  w-full" 
-                
-                placeholder='Search by Date'
-               
-               
-                 />
-            </fieldset> */}
+            
 
             {/* Grid */}
             <div className={`grid gap-4 px-4 mt-4 ${isTwoCol ? 'grid-cols-2' : 'grid-cols-3'}`}>
