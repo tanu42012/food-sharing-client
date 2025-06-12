@@ -42,6 +42,7 @@ const SingleFoodDetails = () => {
                     <h2 className="card-title">Quantity : {quantity}</h2>
                     <h2 className="card-title">Location : {location}</h2>
                     <h2 className="card-title">Expire Date : {date}</h2>
+                     <h2 className="card-title">Current Date: {new Date().toLocaleDateString()}</h2>
                     {/* <h2 className="card-title"> Notes : {notes}</h2> */}
                     <h2 className="card-title"> User Email : {user.email}</h2>
                     <h2 className="card-title"> User Name : {user.displayName}</h2>
