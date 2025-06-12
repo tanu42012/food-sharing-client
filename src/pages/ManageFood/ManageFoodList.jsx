@@ -130,7 +130,7 @@ const ManageFoodList = ({ food, onDelete }) => {
                 <h2 className="card-title">Quantity: {quantity}</h2>
                 <h2 className="card-title">Location: {location}</h2>
                 <h2 className="card-title">Expire Date:{date}</h2>
-                {/* <h2 className="card-title">Current Date:{new Date().toLocaleDateString()}</h2> */}
+               
                 <h2 className="card-title">Notes: {notes}</h2>
                 <div className="card-actions justify-end">
                     <NavLink to={`/update/${_id}`} className="btn btn-primary rounded-xl">Update</NavLink>

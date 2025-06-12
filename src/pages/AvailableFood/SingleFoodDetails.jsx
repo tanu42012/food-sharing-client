@@ -44,8 +44,8 @@ const SingleFoodDetails = () => {
                     <h2 className="card-title">Expire Date : {date}</h2>
                      <h2 className="card-title">Current Date: {new Date().toLocaleDateString()}</h2>
                     {/* <h2 className="card-title"> Notes : {notes}</h2> */}
-                    <h2 className="card-title"> User Email : {user.email}</h2>
-                    <h2 className="card-title"> User Name : {user.displayName}</h2>
+                    <h2 className="card-title"> User Email : {user?.email}</h2>
+                    <h2 className="card-title"> User Name : {user?.displayName}</h2>
                     
                     <fieldset className="fieldset bg-base-200 border-base-300 rounded-box  border p-4">
     

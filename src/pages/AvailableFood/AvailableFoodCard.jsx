@@ -16,6 +16,8 @@ const AvailableFoodCard = ({ food }) => {
                 <h2 className="card-title">Food Name :
                     {foodName}</h2>
                 <h2 className="card-title">Quantity : {quantity}</h2>
+                <h2 className="card-title">Expire Date : {date}</h2>
+                
                 <div className="card-actions justify-end">
                     <NavLink to={`/singleFood/${food._id}`} className="btn btn-primary  rounded-xl">Details</NavLink>
                 </div>

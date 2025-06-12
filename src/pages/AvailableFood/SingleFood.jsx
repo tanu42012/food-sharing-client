@@ -37,6 +37,7 @@ const SingleFood = () => {
                 <h2 className="card-title">Food Name :
                     {foodName}</h2>
                 <h2 className="card-title">Quantity : {quantity}</h2>
+                <h2 className="card-title">Location : {location}</h2>
               
 
                 <div className="card-actions justify-end">
