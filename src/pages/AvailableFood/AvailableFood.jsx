@@ -62,12 +62,14 @@
 // };
 
 // export default AvailableFood;
-import React, { useEffect, useState } from 'react';
+import React, { use, useEffect, useState } from 'react';
 import { useLoaderData } from 'react-router-dom';
 import clsx from 'clsx';
 import AvailableFoodCard from './AvailableFoodCard';
 
+
 const AvailableFood = () => {
+
     const initialFoods = useLoaderData();
     const [isTwoCol, setIsTwoCol] = useState(false);
     const [search, setSearch] = useState("");

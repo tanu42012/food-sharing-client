@@ -88,11 +88,17 @@
 
 // export default AddFood;
 
-import React from 'react';
+import React, { use } from 'react';
 import Swal from 'sweetalert2';
 import { useMutation } from '@tanstack/react-query';
+import { AuthContext } from '../../provider/AuthProvider';
+import Loading from '../AvailableFood/Loading';
 
 const AddFood = () => {
+    const {loading}=use(AuthContext);
+    if(loading){
+        return <Loading></Loading>
+    }
 
     // Define the mutation function
     const addFood = async (newFood) => {

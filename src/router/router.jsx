@@ -27,16 +27,18 @@ import UpdateFood from "../pages/AvailableFood/UpdateFood";
         },
         {
           path:'/addFood',
-          element: <PrivateRoute>
+          element:
+           <PrivateRoute>
             <AddFood></AddFood>
 
-          </PrivateRoute>,
+          // </PrivateRoute>,
         },
         {
           path:'/manageFood',
-          element:<PrivateRoute>
+          element:
+          <PrivateRoute>
             <ManageFood></ManageFood>
-          </PrivateRoute>,
+           </PrivateRoute>,
           loader:()=>fetch('http://localhost:3000/add-food'),
 
 
@@ -50,10 +52,11 @@ import UpdateFood from "../pages/AvailableFood/UpdateFood";
         },
         {
           path:'/singleFood/:id',
-          element: <PrivateRoute>
+          element:
+           <PrivateRoute>
             <SingleFood></SingleFood>
 
-          </PrivateRoute>,
+           </PrivateRoute>,
           loader:()=>fetch("http://localhost:3000/add-food"),
 
         },
@@ -65,9 +68,11 @@ import UpdateFood from "../pages/AvailableFood/UpdateFood";
         },
         {
           path:'/myFood',
-         element: <PrivateRoute>
+         element: 
+         <PrivateRoute>
           <MyFood></MyFood>
-         </PrivateRoute>
+        </PrivateRoute>,
+      
         }
 ,
         {

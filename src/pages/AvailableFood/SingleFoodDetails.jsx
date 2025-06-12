@@ -30,6 +30,7 @@ const SingleFoodDetails = () => {
         return (
     
             <div className="card bg-base-100 w-96 shadow-sm  mx-auto mt-6">
+                <h2 className='text-2xl font-bold text-center mt-2' >Food Details</h2>
                 <figure>
                     <img
                         src={foodImage}
@@ -58,7 +59,7 @@ const SingleFoodDetails = () => {
                     </fieldset>
     
                     <div className="card-actions justify-end">
-                        <NavLink className="btn ">Request</NavLink>
+                        <NavLink  className="btn ">Request</NavLink>
                     </div>
                 </div>
             </div>
