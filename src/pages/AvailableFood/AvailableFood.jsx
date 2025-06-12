@@ -1,54 +1,32 @@
-// import React from 'react';
-// import { useLoaderData } from 'react-router';
-// import AvailableFoodCard from './AvailableFoodCard';
-
-
-
-
-//     const AvailableFood = () => {
-//         const foods = useLoaderData();
-//         console.log(foods);
-       
-
-        
-
-//    return (
-//             <div>
-                
-
-
-                
-//                 <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 px-4 mt-4'>
-
-//                     {
-//                         foods.map(food => <AvailableFoodCard key={food._id} food={food}></AvailableFoodCard>)
-//                     }
-//                 </div>
-//             </div>
-//         );
-//     };
-
-//     export default AvailableFood;
 
 import React, { useEffect, useState } from 'react';
-import { useLoaderData } from 'react-router';
-import AvailableFoodCard from './AvailableFoodCard';
+import { useLoaderData } from 'react-router-dom';
+import AvailableFoodCard from './AvailableFoodCard'; // (Assuming you have this component)
 
 const AvailableFood = () => {
-    const foods = useLoaderData();
+    const initialFoods = useLoaderData(); // initial data load
     const [isTwoCol, setIsTwoCol] = useState(false);
-    const [search,setSearch]=useState("");
-    const[date,setDate]=useState("");
-    const [foodData,setFoodData]=useState([]);
+    const [search, setSearch] = useState("");
+    const [foodData, setFoodData] = useState(initialFoods); // initialize with loader data
 
-    console.log(search);
-    console.log(foodData);
-    useEffect(()=>{
-        fetch(`http://localhost:3000/add-food?searchParams=${search}`)
-        .then((res)=>res.json)
-        .then((data)=>setFoodData(data))
-    },[search]);
-    
+    useEffect(() => {
+        const fetchData = async () => {
+            try {
+                const res = await fetch(`http://localhost:3000/add-food?searchParams=${search}`);
+                const data = await res.json();
+                setFoodData(data);
+            } catch (error) {
+                console.error("Error fetching food data:", error);
+            }
+        };
+
+        // call API only if search has value, else reset to initial data
+        if (search.trim() === "") {
+            setFoodData(initialFoods);
+        } else {
+            fetchData();
+        }
+    }, [search, initialFoods]);
 
     return (
         <div>
@@ -61,26 +39,23 @@ const AvailableFood = () => {
                     Switch to {isTwoCol ? '3' : '2'} Columns
                 </button>
             </div>
+
+            {/* Search Field */}
             <fieldset className="fieldset bg-base-200 border-base-300 rounded-box  border p-4">
-                <input type="text"
-                onChange={(e)=>setSearch(e.target.value)}
-                name='search'
-                className="input  w-full" 
-                
-                placeholder='Search by Food'
-               
-               
-                 />
+                <input
+                    type="text"
+                    onChange={(e) => setSearch(e.target.value)}
+                    name='search'
+                    className="input w-full"
+                    placeholder='Search by Food'
+                />
             </fieldset>
-            
 
             {/* Grid */}
             <div className={`grid gap-4 px-4 mt-4 ${isTwoCol ? 'grid-cols-2' : 'grid-cols-3'}`}>
-                {
-                    foods.map(food => (
-                        <AvailableFoodCard key={food._id} food={food} />
-                    ))
-                }
+                {foodData.map(food => (
+                    <AvailableFoodCard key={food._id} food={food} />
+                ))}
             </div>
         </div>
     );
