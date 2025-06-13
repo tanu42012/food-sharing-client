@@ -5,6 +5,7 @@ const FoodCard = ({food}) => {
     const { foodName,foodImage,quantity,location,date,notes}=food;
     return (
        <div className="card bg-base-100 w-96 shadow-sm ">
+        
                    <figure>
                        <img
                            src={foodImage}
