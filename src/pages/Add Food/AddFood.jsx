@@ -90,9 +90,10 @@
 
 import React, { use } from 'react';
 import Swal from 'sweetalert2';
-import { useMutation } from '@tanstack/react-query';
+
 import { AuthContext } from '../../provider/AuthProvider';
 import Loading from '../AvailableFood/Loading';
+import { useMutation } from '@tanstack/react-query';
 
 const AddFood = () => {
     const {loading}=use(AuthContext);
