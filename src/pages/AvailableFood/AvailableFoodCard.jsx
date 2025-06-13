@@ -27,3 +27,21 @@ const AvailableFoodCard = ({ food }) => {
 };
 
 export default AvailableFoodCard;
+// import React from 'react';
+// import AvailableFoodCard from './AvailableFoodCard';
+
+// const AvailableFoodList = ({ foods }) => {
+
+//     // Sort the foods by date (ascending)
+//     const sortedFoods = [...foods].sort((a, b) => new Date(a.date) - new Date(b.date));
+
+//     return (
+//         <div className="flex flex-wrap gap-4">
+//             {sortedFoods.map(food => (
+//                 <AvailableFoodCard key={food._id} food={food} />
+//             ))}
+//         </div>
+//     );
+// };
+
+// export default AvailableFoodList;
