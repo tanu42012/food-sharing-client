@@ -1,53 +1,108 @@
+// import React, { createContext, useEffect, useState } from 'react';
+// import app from '../firebase/firebase.config';
+// export const AuthContext=createContext();
+// import { createUserWithEmailAndPassword, getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "firebase/auth";
+
+// // Initialize Firebase Authentication and get a reference to the service
+//  const auth = getAuth(app);
+
+// const AuthProvider = ({children}) => {
+//     const [user, setUser]=useState(null);
+//     const[loading,setLoading]=useState(true);
+//     console.log(user);
+
+
+//     const createUser=(email,password)=>{
+//         return createUserWithEmailAndPassword(auth,email,password)
+
+//     }
+//     const logOut=()=>{
+//         return signOut(auth);
+
+//     }
+//     const signIn=(email,password)=>{
+//         return signInWithEmailAndPassword(auth,email,password);
+
+//     }
+//     useEffect(()=>{
+//        const unsubscribe = onAuthStateChanged(auth,(currentUser)=>{
+//             setUser(currentUser);
+//             setLoading(false);
+
+
+//         })
+//         return ()=>{
+//             unsubscribe()
+
+//         }
+
+//     },[])
+
+//     const authData={
+//         user,
+//         setUser,
+//         createUser,
+//         signIn,
+//         logOut,
+       
+       
+
+
+//     }
+   
+//     return <AuthContext value={authData}>{children}</AuthContext>
+// };
+
+// export default AuthProvider;
 import React, { createContext, useEffect, useState } from 'react';
 import app from '../firebase/firebase.config';
-export const AuthContext=createContext();
+export const AuthContext = createContext();
 import { createUserWithEmailAndPassword, getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "firebase/auth";
 
 // Initialize Firebase Authentication and get a reference to the service
- const auth = getAuth(app);
+const auth = getAuth(app);
 
-const AuthProvider = ({children}) => {
-    const [user, setUser]=useState(null);
+const AuthProvider = ({ children }) => {
+    const [user, setUser] = useState(null);
+    const [loading, setLoading] = useState(true);
     console.log(user);
 
-
-    const createUser=(email,password)=>{
-        return createUserWithEmailAndPassword(auth,email,password)
-
+    const createUser = (email, password) => {
+        return createUserWithEmailAndPassword(auth, email, password);
     }
-    const logOut=()=>{
+
+    const logOut = () => {
         return signOut(auth);
-
     }
-    const signIn=(email,password)=>{
-        return signInWithEmailAndPassword(auth,email,password);
 
+    const signIn = (email, password) => {
+        return signInWithEmailAndPassword(auth, email, password);
     }
-    useEffect(()=>{
-       const unsubscribe = onAuthStateChanged(auth,(currentUser)=>{
+
+    useEffect(() => {
+        const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
             setUser(currentUser);
+            setLoading(false);
+        });
 
-        })
-        return ()=>{
-            unsubscribe()
-
+        return () => {
+            unsubscribe();
         }
+    }, []);
 
-    },[])
-
-    const authData={
+    const authData = {
         user,
         setUser,
         createUser,
         signIn,
         logOut,
-       
-       
-
-
     }
-   
-    return <AuthContext value={authData}>{children}</AuthContext>
+
+    return (
+        <AuthContext.Provider value={authData}>
+            {!loading && children}
+        </AuthContext.Provider>
+    );
 };
 
 export default AuthProvider;

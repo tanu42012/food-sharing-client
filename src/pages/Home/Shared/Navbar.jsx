@@ -65,8 +65,7 @@ const Navbar = () => {
             </div>
            
             <div className="navbar-end gap-4">
-                {/* <NavLink className="btn bg-base-800 rounded-xl " to='/register'>Register</NavLink>
-                <NavLink className="btn bg-base-800 rounded-xl" to='/login'>Login</NavLink> */}
+              
                  <div className="relative group cursor-pointer">
                         <img className='w-12 rounded-full hover:{user.displayName,contactInfo,availability}' src={`${user ? user.photoURL : userIcon}`} alt="" />
                         {user && (

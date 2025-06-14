@@ -1,6 +1,6 @@
 import React, { use } from 'react';
 import { FcGoogle } from "react-icons/fc";
-import { Link, NavLink, useNavigate } from 'react-router';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router';
 import { AuthContext } from '../../provider/AuthProvider';
 
 import Swal from 'sweetalert2';
@@ -10,6 +10,8 @@ import { auth } from '../../firebase/firebase.config';
 const Login = () => {
     const{signIn,setUser}=use(AuthContext);
     const navigate=useNavigate();
+    const location=useLocation();
+    console.log(location);
 
     const provider=new GoogleAuthProvider()
     const handleGoogleSignIn=()=>{
@@ -24,6 +26,7 @@ const Login = () => {
             // }
            
             setUser(result.user);
+            navigate(`${location.state?location.state :"/"}`)
 
 
         })
