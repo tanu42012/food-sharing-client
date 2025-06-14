@@ -14,6 +14,7 @@ import PrivateRoute from "../provider/PrivateRoute";
 import SingleFood from "../pages/AvailableFood/SingleFood";
 import SingleFoodDetails from "../pages/AvailableFood/SingleFoodDetails";
 import UpdateFood from "../pages/AvailableFood/UpdateFood";
+import Loading from "../pages/AvailableFood/Loading";
 
 
   const router = createBrowserRouter([
@@ -25,6 +26,7 @@ import UpdateFood from "../pages/AvailableFood/UpdateFood";
             index: true,
             loader:()=>fetch('http://localhost:3000/add-food'),
             Component:Home,
+            hydrateFallbackElement:<Loading></Loading>
         },
         {
           path:'/addFood',
@@ -41,6 +43,7 @@ import UpdateFood from "../pages/AvailableFood/UpdateFood";
             <ManageFood></ManageFood>
            </PrivateRoute>,
           loader:()=>fetch('http://localhost:3000/add-food'),
+          hydrateFallbackElement:<Loading></Loading>
 
 
         },
@@ -48,6 +51,7 @@ import UpdateFood from "../pages/AvailableFood/UpdateFood";
           path:'/availableFood',
           Component:AvailableFood,
           loader:()=>fetch('http://localhost:3000/add-food'),
+          hydrateFallbackElement:<Loading></Loading>
 
         
         },
@@ -59,12 +63,14 @@ import UpdateFood from "../pages/AvailableFood/UpdateFood";
 
            </PrivateRoute>,
           loader:()=>fetch("http://localhost:3000/add-food"),
+          hydrateFallbackElement:<Loading></Loading>
 
         },
         {
           path:'/singleFoodDetails/:id',
           element: <SingleFoodDetails></SingleFoodDetails>,
           loader:()=>fetch("http://localhost:3000/add-food"),
+          hydrateFallbackElement:<Loading></Loading>
 
         },
         {
@@ -75,6 +81,7 @@ import UpdateFood from "../pages/AvailableFood/UpdateFood";
           <MyFood></MyFood>
         </PrivateRoute>,
         loader:()=>fetch("http://localhost:3000/request-food"),
+        hydrateFallbackElement:<Loading></Loading>
       
         }
 ,
@@ -90,6 +97,7 @@ import UpdateFood from "../pages/AvailableFood/UpdateFood";
           path:'/update/:id',
           element: <UpdateFood></UpdateFood>,
           loader:({params})=>fetch(`http://localhost:3000/add-food/${params.id}`),
+          hydrateFallbackElement:<Loading></Loading>
 
 
 
