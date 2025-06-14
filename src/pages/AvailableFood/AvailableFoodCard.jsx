@@ -3,7 +3,11 @@ import { NavLink } from 'react-router';
 
 
 const AvailableFoodCard = ({ food }) => {
-    const { foodName, foodImage, quantity, location, date, notes } = food;
+    const { foodName, foodImage, quantity, location, date, notes }
+     = food;
+
+
+     
     return (
        
         <div className="card bg-base-100 w-96 shadow-sm ">

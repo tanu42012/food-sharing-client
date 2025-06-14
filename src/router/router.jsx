@@ -72,6 +72,7 @@ import UpdateFood from "../pages/AvailableFood/UpdateFood";
          <PrivateRoute>
           <MyFood></MyFood>
         </PrivateRoute>,
+        loader:()=>fetch("http://localhost:3000/request-food"),
       
         }
 ,
