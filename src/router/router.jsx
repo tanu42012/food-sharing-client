@@ -15,6 +15,7 @@ import SingleFood from "../pages/AvailableFood/SingleFood";
 import SingleFoodDetails from "../pages/AvailableFood/SingleFoodDetails";
 import UpdateFood from "../pages/AvailableFood/UpdateFood";
 
+
   const router = createBrowserRouter([
     {
       path: "/",
@@ -70,6 +71,7 @@ import UpdateFood from "../pages/AvailableFood/UpdateFood";
           path:'/myFood',
          element: 
          <PrivateRoute>
+          
           <MyFood></MyFood>
         </PrivateRoute>,
         loader:()=>fetch("http://localhost:3000/request-food"),
