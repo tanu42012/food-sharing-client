@@ -1,5 +1,9 @@
-export const myRequestPromise=email=>{
+export const myRequestPromise=(email,accessToken)=>{
     return fetch(`http://localhost:3000/request-food-email?email=${email}`,{
-        credentials:'include'
+       
+        headers:{
+            authorization:`Bearer ${accessToken}`
+        }
+        
     }).then(res=>res.json());
 }

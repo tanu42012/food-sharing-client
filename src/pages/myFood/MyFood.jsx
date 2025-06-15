@@ -12,7 +12,7 @@ import RequestFood from './RequestFood';
 const MyFood = () => {
     const requestFood=useLoaderData();
     const {user}=use(AuthContext);
-    console.log(user);
+    console.log('token in context', user.accessToken);
     
   
     console.log(requestFood);
@@ -24,7 +24,7 @@ const MyFood = () => {
             <div className='grid lg:grid-cols-3 md:grid-cols-2 mt-6 mx-auto justify-center text-center gap-6 px-6'>
             {
                requestFood.map(food=><SingleFood
-                myRequestPromise={myRequestPromise(user.email)}
+                myRequestPromise={myRequestPromise(user.email,user.accessToken)}
                 
                  key={food._id} food={food}></SingleFood>)
             }
@@ -32,7 +32,7 @@ const MyFood = () => {
         </div>
         {/* <div>
             <RequestFood
-             myRequestPromise={ myRequestPromise(user.email)}
+             myRequestPromise={ myRequestPromise(user.email,user.accessToken)}
              ></RequestFood>
         </div> */}
         
