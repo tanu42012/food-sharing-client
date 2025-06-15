@@ -1,6 +1,9 @@
-import React from 'react';
+
+
 
 const SingleFood = ({ food }) => {
+    // const requestPromise=use(myRequestPromise);
+    
     console.log(food);
     const { location,
         userEmail, date, foodImage, requestDate, userName } = food;
@@ -13,7 +16,7 @@ const SingleFood = ({ food }) => {
             </figure>
             <div className="card-body">
                 <h2 className="card-title">Donar Name : {userName}</h2>
-                <h2 className="card-title">User Name : { userEmail}</h2>
+                <h2 className="card-title">User Email : { userEmail}</h2>
                      
                 <h2 className="card-title">Pickup Location :   {location}</h2>
                    
