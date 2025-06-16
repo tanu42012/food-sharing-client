@@ -7,7 +7,7 @@ const SingleFood = () => {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        fetch('http://localhost:3000/add-food')
+        fetch('https://food-website-server-two.vercel.app/add-food')
             .then(res => res.json())
             .then(data => {
                 const matchedFood = data.find(food => food._id === id);

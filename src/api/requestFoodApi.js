@@ -1,5 +1,5 @@
 export const myRequestPromise=(email,accessToken)=>{
-    return fetch(`http://localhost:3000/request-food-email?email=${email}`,{
+    return fetch(`https://food-website-server-two.vercel.app/request-food-email?email=${email}`,{
        
         headers:{
             authorization:`Bearer ${accessToken}`

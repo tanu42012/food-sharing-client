@@ -14,7 +14,7 @@ const AvailableFood = () => {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const res = await fetch(`http://localhost:3000/add-food?searchParams=${search}`);
+                const res = await fetch(`https://food-website-server-two.vercel.app/add-food?searchParams=${search}`);
                 const data = await res.json();
                 setFoodData(data);
             } catch (error) {

@@ -22,9 +22,10 @@ import Loading from "../pages/AvailableFood/Loading";
       path: "/",
       Component: RootLayout,
       children:[
+         
         {
             index: true,
-            loader:()=>fetch('http://localhost:3000/add-food'),
+            loader:()=>fetch('https://food-website-server-two.vercel.app/add-food'),
             Component:Home,
             hydrateFallbackElement:<Loading></Loading>
         },
@@ -42,7 +43,7 @@ import Loading from "../pages/AvailableFood/Loading";
           <PrivateRoute>
             <ManageFood></ManageFood>
            </PrivateRoute>,
-          loader:()=>fetch('http://localhost:3000/add-food'),
+          loader:()=>fetch('https://food-website-server-two.vercel.app/add-food'),
           hydrateFallbackElement:<Loading></Loading>
 
 
@@ -50,7 +51,7 @@ import Loading from "../pages/AvailableFood/Loading";
         {
           path:'/availableFood',
           Component:AvailableFood,
-          loader:()=>fetch('http://localhost:3000/add-food'),
+          loader:()=>fetch('https://food-website-server-two.vercel.app/add-food'),
           hydrateFallbackElement:<Loading></Loading>
 
         
@@ -62,14 +63,14 @@ import Loading from "../pages/AvailableFood/Loading";
             <SingleFood></SingleFood>
 
            </PrivateRoute>,
-          loader:()=>fetch("http://localhost:3000/add-food"),
+          loader:()=>fetch("https://food-website-server-two.vercel.app/add-food"),
           hydrateFallbackElement:<Loading></Loading>
 
         },
         {
           path:'/singleFoodDetails/:id',
           element: <SingleFoodDetails></SingleFoodDetails>,
-          loader:()=>fetch("http://localhost:3000/add-food"),
+          loader:()=>fetch("https://food-website-server-two.vercel.app/add-food"),
           hydrateFallbackElement:<Loading></Loading>
 
         },
@@ -80,7 +81,7 @@ import Loading from "../pages/AvailableFood/Loading";
           
           <MyFood></MyFood>
         </PrivateRoute>,
-        loader:()=>fetch("http://localhost:3000/request-food"),
+        loader:()=>fetch("https://food-website-server-two.vercel.app/request-food"),
         hydrateFallbackElement:<Loading></Loading>
       
         }
@@ -96,7 +97,7 @@ import Loading from "../pages/AvailableFood/Loading";
         {
           path:'/update/:id',
           element: <UpdateFood></UpdateFood>,
-          loader:({params})=>fetch(`http://localhost:3000/add-food/${params.id}`),
+          loader:({params})=>fetch(`https://food-website-server-two.vercel.app/add-food/${params.id}`),
           hydrateFallbackElement:<Loading></Loading>
 
 

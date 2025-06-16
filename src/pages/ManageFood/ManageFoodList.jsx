@@ -26,7 +26,7 @@
 //             if (result.isConfirmed) {
 
 
-//                 fetch(`http://localhost:3000/add-food/${food._id}`, {
+//                 fetch(`https://food-website-server-two.vercel.app/add-food/${food._id}`, {
 //                     method: 'DELETE',
 //                     headers:{
 //                         "content-type":"application?json",
@@ -103,7 +103,7 @@ const ManageFoodList = ({ food, onDelete }) => {
             confirmButtonText: "Yes, delete it!"
         }).then((result) => {
             if (result.isConfirmed) {
-                fetch(`http://localhost:3000/add-food/${_id}`, {
+                fetch(`https://food-website-server-two.vercel.app/add-food/${_id}`, {
                     method: 'DELETE',
                     headers: {
                         "Content-Type": "application/json",

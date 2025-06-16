@@ -14,7 +14,7 @@ const UpdateFood = () => {
         const updatedFood=Object.fromEntries(formData.entries());
         console.log(updatedFood);
 
-        fetch(`http://localhost:3000/add-food/${_id}`,{
+        fetch(`https://food-website-server-two.vercel.app/add-food/${_id}`,{
             method:'PUT',
             headers:{
                 'content-type':'application/json'

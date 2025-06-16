@@ -9,7 +9,7 @@
 // //     const [loading, setLoading] = useState(true);
 
 // //     useEffect(() => {
-// //         fetch('http://localhost:3000/add-food')
+// //         fetch('https://food-website-server-two.vercel.app/add-food')
 // //             .then(res => res.json())
 // //             .then(data => {
 // //                 const matchedFood = data.find(food => food._id === id);
@@ -95,7 +95,7 @@
 //     const [loading, setLoading] = useState(true);
 
 //     useEffect(() => {
-//         fetch('http://localhost:3000/add-food')
+//         fetch('https://food-website-server-two.vercel.app/add-food')
 //             .then(res => res.json())
 //             .then(data => {
 //                 const matchedFood = data.find(food => food._id === id);
@@ -119,7 +119,7 @@
     
 //         console.log(newRequestFood);
 //         try {
-//             const response = await fetch('http://localhost:3000/request-food', {
+//             const response = await fetch('https://food-website-server-two.vercel.app/request-food', {
 //                 method: 'POST',
 //                 headers: {
 //                     'Content-Type': 'application/json'
@@ -203,7 +203,7 @@ const SingleFoodDetails = () => {
     const [isRequested, setIsRequested] = useState(false); // ✅ added
 
     useEffect(() => {
-        fetch('http://localhost:3000/add-food')
+        fetch('https://food-website-server-two.vercel.app/add-food')
             .then(res => res.json())
             .then(data => {
                 const matchedFood = data.find(food => food._id === id);
@@ -227,7 +227,7 @@ const SingleFoodDetails = () => {
 
         console.log(newRequestFood);
         try {
-            const response = await fetch('http://localhost:3000/request-food', {
+            const response = await fetch('https://food-website-server-two.vercel.app/request-food', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'

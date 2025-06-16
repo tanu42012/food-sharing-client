@@ -9,7 +9,7 @@
 //         const newFood=Object.fromEntries(formData.entries());
 //         console.log(newFood);
 
-//         fetch('http://localhost:3000/add-food',{
+//         fetch('https://food-website-server-two.vercel.app/add-food',{
 //             method:'POST',
 //             headers:{
 //                 'content-type': 'application/json'
@@ -103,7 +103,7 @@ const AddFood = () => {
 
     // Define the mutation function
     const addFood = async (newFood) => {
-        const res = await fetch('http://localhost:3000/add-food', {
+        const res = await fetch('https://food-website-server-two.vercel.app/add-food', {
             method: 'POST',
             headers: { 'content-type': 'application/json' },
             body: JSON.stringify(newFood)
