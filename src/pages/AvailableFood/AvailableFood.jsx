@@ -61,7 +61,7 @@ const AvailableFood = () => {
                 "grid gap-4 mt-4",
                 "grid-cols-1",
                 "sm:grid-cols-2",
-                isTwoCol ? "md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-2" : "md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-3"
+                isTwoCol ? "md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-2" : "lg:grid-cols-3 xl:grid-cols-3"
             )}>
                 {sortedFoodData.map(food => (
                     <AvailableFoodCard key={food._id} food={food} />

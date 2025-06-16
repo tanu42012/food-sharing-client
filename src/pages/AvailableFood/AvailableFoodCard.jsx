@@ -36,7 +36,7 @@ import { NavLink } from 'react-router';
 import Swal from 'sweetalert2';
 
 const AvailableFoodCard = ({ food, onDelete }) => {
-    const { _id, foodName, foodImage, quantity, location, date, notes } = food;
+    const { _id, foodName, foodImage, quantity,date } = food;
 
     const handleDeleteClick = () => {
         Swal.fire({
